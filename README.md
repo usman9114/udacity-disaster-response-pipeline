@@ -1,6 +1,19 @@
 # Disaster Response Pipeline Project
 ![Intro Pic](intro.png)
 
+### How it fits together
+
+```mermaid
+flowchart LR
+    M["disaster_messages.csv"] --> P["data/process_data.py<br/>merge, clean"]
+    C["disaster_categories.csv"] --> P
+    P --> DB[("DisasterResponse.db<br/>SQLite")]
+    DB --> TR["models/train_classifier.py<br/>text pipeline, multi-output<br/>classifier, GridSearchCV"]
+    TR --> PK["classifier.pkl"]
+    PK --> APP["app/run.py<br/>Flask web app, port 3001"]
+    DB --> APP
+```
+
 ### Table of Contents
 
 1. [Instructions](#instructions)
